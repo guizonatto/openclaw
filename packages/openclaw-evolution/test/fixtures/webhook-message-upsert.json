@@ -1,0 +1,16 @@
+{
+  "event": "MESSAGES_UPSERT",
+  "instance": "main",
+  "data": {
+    "key": {
+      "remoteJid": "5511999999999@s.whatsapp.net",
+      "fromMe": false,
+      "id": "ABC1234"
+    },
+    "pushName": "Test User",
+    "message": {
+      "conversation": "Qual o seu nome?"
+    },
+    "messageType": "conversation"
+  }
+}

@@ -1,0 +1,74 @@
+import { createLazyFacadeObjectValue, loadBundledPluginPublicSurfaceModuleSync, } from "./facade-runtime.js";
+function loadFacadeModule() {
+    return loadBundledPluginPublicSurfaceModuleSync({
+        dirName: "browser",
+        artifactBasename: "runtime-api.js",
+    });
+}
+export const DEFAULT_AI_SNAPSHOT_MAX_CHARS = loadFacadeModule()["DEFAULT_AI_SNAPSHOT_MAX_CHARS"];
+export const DEFAULT_BROWSER_EVALUATE_ENABLED = loadFacadeModule()["DEFAULT_BROWSER_EVALUATE_ENABLED"];
+export const DEFAULT_OPENCLAW_BROWSER_COLOR = loadFacadeModule()["DEFAULT_OPENCLAW_BROWSER_COLOR"];
+export const DEFAULT_OPENCLAW_BROWSER_PROFILE_NAME = loadFacadeModule()["DEFAULT_OPENCLAW_BROWSER_PROFILE_NAME"];
+export const DEFAULT_UPLOAD_DIR = loadFacadeModule()["DEFAULT_UPLOAD_DIR"];
+export const applyBrowserProxyPaths = ((...args) => loadFacadeModule()["applyBrowserProxyPaths"](...args));
+export const browserAct = ((...args) => loadFacadeModule()["browserAct"](...args));
+export const browserArmDialog = ((...args) => loadFacadeModule()["browserArmDialog"](...args));
+export const browserArmFileChooser = ((...args) => loadFacadeModule()["browserArmFileChooser"](...args));
+export const browserCloseTab = ((...args) => loadFacadeModule()["browserCloseTab"](...args));
+export const browserConsoleMessages = ((...args) => loadFacadeModule()["browserConsoleMessages"](...args));
+export const browserCreateProfile = ((...args) => loadFacadeModule()["browserCreateProfile"](...args));
+export const browserDeleteProfile = ((...args) => loadFacadeModule()["browserDeleteProfile"](...args));
+export const browserFocusTab = ((...args) => loadFacadeModule()["browserFocusTab"](...args));
+export const browserHandlers = createLazyFacadeObjectValue(() => loadFacadeModule()["browserHandlers"]);
+export const browserNavigate = ((...args) => loadFacadeModule()["browserNavigate"](...args));
+export const browserOpenTab = ((...args) => loadFacadeModule()["browserOpenTab"](...args));
+export const browserPdfSave = ((...args) => loadFacadeModule()["browserPdfSave"](...args));
+export const browserProfiles = ((...args) => loadFacadeModule()["browserProfiles"](...args));
+export const browserResetProfile = ((...args) => loadFacadeModule()["browserResetProfile"](...args));
+export const browserScreenshotAction = ((...args) => loadFacadeModule()["browserScreenshotAction"](...args));
+export const browserSnapshot = ((...args) => loadFacadeModule()["browserSnapshot"](...args));
+export const browserStart = ((...args) => loadFacadeModule()["browserStart"](...args));
+export const browserStatus = ((...args) => loadFacadeModule()["browserStatus"](...args));
+export const browserStop = ((...args) => loadFacadeModule()["browserStop"](...args));
+export const browserTabAction = ((...args) => loadFacadeModule()["browserTabAction"](...args));
+export const browserTabs = ((...args) => loadFacadeModule()["browserTabs"](...args));
+export const closeTrackedBrowserTabsForSessions = ((...args) => loadFacadeModule()["closeTrackedBrowserTabsForSessions"](...args));
+export const createBrowserControlContext = ((...args) => loadFacadeModule()["createBrowserControlContext"](...args));
+export const createBrowserPluginService = ((...args) => loadFacadeModule()["createBrowserPluginService"](...args));
+export const createBrowserRouteContext = ((...args) => loadFacadeModule()["createBrowserRouteContext"](...args));
+export const createBrowserRouteDispatcher = ((...args) => loadFacadeModule()["createBrowserRouteDispatcher"](...args));
+export const createBrowserRuntimeState = ((...args) => loadFacadeModule()["createBrowserRuntimeState"](...args));
+export const createBrowserTool = ((...args) => loadFacadeModule()["createBrowserTool"](...args));
+export const definePluginEntry = createLazyFacadeObjectValue(() => loadFacadeModule()["definePluginEntry"]);
+export const ensureBrowserControlAuth = ((...args) => loadFacadeModule()["ensureBrowserControlAuth"](...args));
+export const getBrowserControlState = ((...args) => loadFacadeModule()["getBrowserControlState"](...args));
+export const getBrowserProfileCapabilities = ((...args) => loadFacadeModule()["getBrowserProfileCapabilities"](...args));
+export const handleBrowserGatewayRequest = ((...args) => loadFacadeModule()["handleBrowserGatewayRequest"](...args));
+export const installBrowserAuthMiddleware = ((...args) => loadFacadeModule()["installBrowserAuthMiddleware"](...args));
+export const installBrowserCommonMiddleware = ((...args) => loadFacadeModule()["installBrowserCommonMiddleware"](...args));
+export const isPersistentBrowserProfileMutation = ((...args) => loadFacadeModule()["isPersistentBrowserProfileMutation"](...args));
+export const movePathToTrash = ((...args) => loadFacadeModule()["movePathToTrash"](...args));
+export const normalizeBrowserFormField = ((...args) => loadFacadeModule()["normalizeBrowserFormField"](...args));
+export const normalizeBrowserFormFieldValue = ((...args) => loadFacadeModule()["normalizeBrowserFormFieldValue"](...args));
+export const normalizeBrowserRequestPath = ((...args) => loadFacadeModule()["normalizeBrowserRequestPath"](...args));
+export const parseBrowserMajorVersion = ((...args) => loadFacadeModule()["parseBrowserMajorVersion"](...args));
+export const persistBrowserProxyFiles = ((...args) => loadFacadeModule()["persistBrowserProxyFiles"](...args));
+export const readBrowserVersion = ((...args) => loadFacadeModule()["readBrowserVersion"](...args));
+export const redactCdpUrl = ((...args) => loadFacadeModule()["redactCdpUrl"](...args));
+export const registerBrowserCli = ((...args) => loadFacadeModule()["registerBrowserCli"](...args));
+export const registerBrowserRoutes = ((...args) => loadFacadeModule()["registerBrowserRoutes"](...args));
+export const resolveBrowserConfig = ((...args) => loadFacadeModule()["resolveBrowserConfig"](...args));
+export const resolveBrowserControlAuth = ((...args) => loadFacadeModule()["resolveBrowserControlAuth"](...args));
+export const resolveExistingPathsWithinRoot = ((...args) => loadFacadeModule()["resolveExistingPathsWithinRoot"](...args));
+export const resolveGoogleChromeExecutableForPlatform = ((...args) => loadFacadeModule()["resolveGoogleChromeExecutableForPlatform"](...args));
+export const resolveProfile = ((...args) => loadFacadeModule()["resolveProfile"](...args));
+export const resolveRequestedBrowserProfile = ((...args) => loadFacadeModule()["resolveRequestedBrowserProfile"](...args));
+export const runBrowserProxyCommand = ((...args) => loadFacadeModule()["runBrowserProxyCommand"](...args));
+export const startBrowserBridgeServer = ((...args) => loadFacadeModule()["startBrowserBridgeServer"](...args));
+export const startBrowserControlServiceFromConfig = ((...args) => loadFacadeModule()["startBrowserControlServiceFromConfig"](...args));
+export const stopBrowserBridgeServer = ((...args) => loadFacadeModule()["stopBrowserBridgeServer"](...args));
+export const stopBrowserControlService = ((...args) => loadFacadeModule()["stopBrowserControlService"](...args));
+export const stopBrowserRuntime = ((...args) => loadFacadeModule()["stopBrowserRuntime"](...args));
+export const trackSessionBrowserTab = ((...args) => loadFacadeModule()["trackSessionBrowserTab"](...args));
+export const untrackSessionBrowserTab = ((...args) => loadFacadeModule()["untrackSessionBrowserTab"](...args));
+//# sourceMappingURL=browser-runtime.js.map

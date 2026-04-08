@@ -1,0 +1,12 @@
+{
+  "id": "evolution",
+  "kind": "channel",
+  "channels": ["evolution"],
+  "name": "Evolution",
+  "description": "Draft Evolution API channel plugin for OpenClaw",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

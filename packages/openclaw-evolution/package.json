@@ -1,0 +1,57 @@
+{
+  "name": "@openclaw-extras/evolution-plugin",
+  "version": "0.0.0-dev",
+  "private": true,
+  "description": "Draft external OpenClaw Evolution channel plugin",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./setup-entry": "./dist/setup-entry.js",
+    "./api": "./dist/api.js",
+    "./runtime-api": "./dist/runtime-api.js"
+  },
+  "files": [
+    "README.md",
+    "SPEC.md",
+    "dist/",
+    "assets/",
+    "openclaw.plugin.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ./build-openclaw-plugin-manifest.mjs",
+    "reinstall": "node -e \"const{rmSync,existsSync}=require('fs');const p=require('os').homedir()+'/.openclaw/extensions/evolution';if(existsSync(p))rmSync(p,{recursive:true,force:true});\" && pnpm --filter=openclaw openclaw plugins install ./packages/openclaw-evolution"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.29"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {},
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "channel": {
+      "id": "evolution",
+      "label": "Evolution",
+      "selectionLabel": "Evolution (API bridge)",
+      "detailLabel": "Evolution",
+      "docsLabel": "evolution",
+      "blurb": "Draft Evolution API channel plugin with external distro assets.",
+      "aliases": [
+        "evo",
+        "evolution-api"
+      ],
+      "order": 90,
+      "markdownCapable": true
+    }
+  }
+}

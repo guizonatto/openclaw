@@ -111,7 +111,6 @@ export type {
   TranscriptRewriteRequest,
   TranscriptRewriteResult,
 } from "../context-engine/types.js";
-
 export { emptyPluginConfigSchema } from "../plugins/config-schema.js";
 export { registerContextEngine } from "../context-engine/registry.js";
 export {
@@ -119,3 +118,5 @@ export {
   delegateCompactionToRuntime,
 } from "../context-engine/delegate.js";
 export { onDiagnosticEvent } from "../infra/diagnostic-events.js";
+export { createChatChannelPlugin } from "./core.js";
+export { createDefaultChannelRuntimeState } from "./status-helpers.js";

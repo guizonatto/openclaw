@@ -1,0 +1,19 @@
+2026-04-07T12:06:20.974-03:00 [gateway] [plugins] plugins.allow is empty; discovered non-bundled plugins may auto-load: evolution (C:\Users\guizo\.openclaw\extensions\evolution\dist\index.js). Set plugins.allow to explicit trusted ids.
+2026-04-07T12:06:38.963-03:00 [gateway] [plugins] evolution failed to load from C:\Users\guizo\.openclaw\extensions\evolution\dist\index.js: Error: Cannot find module 'zod'
+Require stack:
+- C:\Users\guizo\.openclaw\extensions\evolution\dist\src\config-schema.js
+2026-04-07T12:06:38.974-03:00 [gateway] [plugins] failed to load plugin: Error: Cannot find module 'zod'
+Require stack:
+- C:\Users\guizo\.openclaw\extensions\evolution\dist\src\config-schema.js (plugin=evolution, source=C:\Users\guizo\.openclaw\extensions\evolution\dist\index.js)
+2026-04-07T12:06:55.582-03:00 [bonjour] watchdog detected non-announced service; attempting re-advertise (gateway fqdn=ZONATTOG (OpenClaw) (2)._openclaw-gw._tcp.local. host=openclaw-(2).local. port=18790 state=probing)
+2026-04-07T12:06:55.595-03:00 [model-pricing] pricing bootstrap failed: TimeoutError: The operation was aborted due to timeout
+2026-04-07T12:06:58.086-03:00 [bonjour] gateway name conflict resolved; newName="ZONATTOG (OpenClaw) (2)"
+2026-04-07T12:06:58.093-03:00 [bonjour] gateway hostname conflict resolved; newHostname="openclaw-(2)"
+2026-04-07T12:07:01.901-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.907-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.911-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.916-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.921-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.927-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.931-03:00 [skills] Skipping skill path that resolves outside its configured root.
+2026-04-07T12:07:01.936-03:00 [skills] Skipping skill path that resolves outside its configured root.

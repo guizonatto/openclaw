@@ -1,0 +1,5 @@
+import { inspectTelegramAccount as inspectTelegramAccountImpl } from "../plugin-sdk/telegram-runtime.js";
+export function inspectTelegramAccount(...args) {
+    return inspectTelegramAccountImpl(...args);
+}
+//# sourceMappingURL=read-only-account-inspect.telegram.runtime.js.map

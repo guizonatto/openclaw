@@ -1,6 +1,61 @@
 services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL with pgvector
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: openclaw-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-openclaw}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openclaw_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-openclaw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - openclaw-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-openclaw} -d ${POSTGRES_DB:-openclaw}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Custom MCP Server (Python / FastMCP — stdio via docker exec)
+  # O container fica vivo aguardando (tail -f /dev/null).
+  # O OpenClaw se comunica com ele via: docker exec -i openclaw-mcp-db python -m server
+  # NOTA: SSE transport não é suportado internamente pelo OpenClaw. Use stdio.
+  # ---------------------------------------------------------------------------
+  mcp-db-server:
+    build:
+      context: ./mcp-servers/db
+      dockerfile: Dockerfile
+    container_name: openclaw-mcp-db   # nome fixo — referenciado no docker exec
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-openclaw}:${POSTGRES_PASSWORD:-openclaw_secret}@postgres:5432/${POSTGRES_DB:-openclaw}
+    networks:
+      - openclaw-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Mantém o container vivo; o processo MCP é spawned sob demanda via docker exec
+    entrypoint: ["tail", "-f", "/dev/null"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import server; print('ok')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # OpenClaw Gateway
+  # Precisa do Docker socket para executar "docker exec -i openclaw-mcp-db ..."
+  # ---------------------------------------------------------------------------
   openclaw-gateway:
     image: ${OPENCLAW_IMAGE:-openclaw:local}
+    container_name: openclaw-gateway
     environment:
       HOME: /home/node
       TERM: xterm-256color
@@ -10,32 +65,40 @@ services:
       CLAUDE_WEB_SESSION_KEY: ${CLAUDE_WEB_SESSION_KEY:-}
       CLAUDE_WEB_COOKIE: ${CLAUDE_WEB_COOKIE:-}
       TZ: ${OPENCLAW_TZ:-UTC}
+      # Required for first-time automated setup (onboarding)
+      AUTH_CHOICE: ${AUTH_CHOICE:-skip}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # API Keys (Provide only the one matching AUTH_CHOICE)
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Telegram Security
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_USER_ID: ${TELEGRAM_USER_ID:-}
+      # Nome do container MCP (usado no entrypoint para gerar o mcp set)
+      MCP_DB_CONTAINER: openclaw-mcp-db
+      MCP_DB_MODULE: server
     volumes:
       - ${OPENCLAW_CONFIG_DIR}:/home/node/.openclaw
       - ${OPENCLAW_WORKSPACE_DIR}:/home/node/.openclaw/workspace
-      ## Uncomment the lines below to enable sandbox isolation
-      ## (agents.defaults.sandbox). Requires Docker CLI in the image
-      ## (build with --build-arg OPENCLAW_INSTALL_DOCKER_CLI=1) or use
-      ## scripts/docker/setup.sh with OPENCLAW_SANDBOX=1 for automated setup.
-      ## Set DOCKER_GID to the host's docker group GID (run: stat -c '%g' /var/run/docker.sock).
-      # - /var/run/docker.sock:/var/run/docker.sock
-    # group_add:
-    #   - "${DOCKER_GID:-999}"
+      # Docker socket — necessário para docker exec no mcp-db-server
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Entrypoint customizado que injeta o MCP antes do gateway subir
+      - ./scripts/docker/entrypoint.sh:/app/entrypoint.sh:ro
+    group_add:
+      # GID do grupo docker no host: execute "stat -c '%g' /var/run/docker.sock"
+      - "${DOCKER_GID:-999}"
+    networks:
+      - openclaw-net
     ports:
       - "${OPENCLAW_GATEWAY_PORT:-18789}:18789"
       - "${OPENCLAW_BRIDGE_PORT:-18790}:18790"
+    depends_on:
+      mcp-db-server:
+        condition: service_healthy
     init: true
     restart: unless-stopped
-    command:
-      [
-        "node",
-        "dist/index.js",
-        "gateway",
-        "--bind",
-        "${OPENCLAW_GATEWAY_BIND:-lan}",
-        "--port",
-        "18789",
-      ]
+    entrypoint: ["sh", "/app/entrypoint.sh"]
     healthcheck:
       test:
         [
@@ -47,8 +110,11 @@ services:
       interval: 30s
       timeout: 5s
       retries: 5
-      start_period: 20s
+      start_period: 30s
 
+  # ---------------------------------------------------------------------------
+  # OpenClaw CLI (opcional — acesso interativo ao gateway)
+  # ---------------------------------------------------------------------------
   openclaw-cli:
     image: ${OPENCLAW_IMAGE:-openclaw:local}
     network_mode: "service:openclaw-gateway"
@@ -75,4 +141,12 @@ services:
     init: true
     entrypoint: ["node", "dist/index.js"]
     depends_on:
-      - openclaw-gateway
+      openclaw-gateway:
+        condition: service_healthy
+
+networks:
+  openclaw-net:
+    driver: bridge
+
+volumes:
+  pgdata:
